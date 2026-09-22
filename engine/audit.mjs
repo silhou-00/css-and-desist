@@ -433,6 +433,21 @@ async function measure(page) {
     const kinds = {};
     anims.forEach(a => { const k = a.timeline?.constructor?.name || 'none'; kinds[k] = (kinds[k] || 0) + 1; });
     const sticky = all.filter(e => getComputedStyle(e).position === 'sticky').length;
+    // Staging: sticky AND fixed. The experience genre runs 16-32; below ~10 a long
+    // page reads as a document — content arrives, sits, leaves, never held.
+    const pinned = all.filter(e => { const p = getComputedStyle(e).position; return p === 'sticky' || p === 'fixed'; }).length;
+
+    // Grounds: distinct full-width background colours. A ground change is how a page
+    // says "a new section starts here". Measured 0 on a page that read as formless,
+    // 1-10 across every professional site sampled.
+    const groundSet = new Set();
+    for (const e of all) {
+      const g = abs(e);
+      if (g.w < vw * 0.9 || g.h < 200) continue;
+      const bg = getComputedStyle(e).backgroundColor;
+      if (bg && bg !== 'rgba(0, 0, 0, 0)' && bg !== 'transparent') groundSet.add(bg);
+    }
+    const grounds = groundSet.size;
 
     // ---- assets: real rasters vs objects hand-drawn in CSS ---------------------
     const rasters = all.filter(e => /^(IMG|VIDEO|PICTURE)$/.test(e.tagName)).length;
@@ -582,7 +597,7 @@ async function measure(page) {
       vw, vh, H, viewports: +(H / vh).toFixed(1),
       slices, gutter, bleeders, asym,
       overflowX, overflowers, tiny, targets: targets.slice(0, 10), targetCount: targets.length,
-      timelines: tl, animationKinds: kinds, animationTotal: anims.length, sticky,
+      timelines: tl, animationKinds: kinds, animationTotal: anims.length, sticky, pinned, grounds,
       heroChars, h1Words: h1 ? h1.textContent.trim().split(/\s+/).length : null,
       measures: measures.slice(0, 6), measureMax: measures[0]?.ch ?? null, measureCount: measures.length,
       smallBody, longHeads: longHeads.slice(0, 6), longHeadCount: longHeads.length,
@@ -681,6 +696,21 @@ if (tlTotal) {
     add('WARN', 'motion', `${topN}/${tlTotal} scroll-animated elements run the same keyframe (${topName}) — monotone`, m.timelines);
 }
 add('INFO', 'motion', `${m.animationTotal} animations · timelines ${JSON.stringify(m.animationKinds)} · sticky ${m.sticky}`);
+
+// ── composition: grounds and staging ──────────────────────────────────────────
+// research/composition/grounds-and-rhythm.md and pinning-and-staging.md
+add('INFO', 'composition', `${m.grounds} ground(s) · ${m.pinned} pinned element(s)`);
+if (m.viewports > 4 && m.grounds === 0)
+  add('FAIL', 'composition',
+    `0 full-width ground changes across ${m.viewports} viewports — nothing reads as a section, ` +
+    `so spacing reads as emptiness. Professional range is 1-10; see research/composition/grounds-and-rhythm.md`);
+else if (m.viewports > 8 && m.grounds === 1)
+  add('WARN', 'composition',
+    `only 1 ground across ${m.viewports} viewports — the page has no punctuation`);
+if (m.viewports > 10 && m.pinned < 6)
+  add('WARN', 'composition',
+    `${m.pinned} pinned element(s) on a ${m.viewports}-viewport page — content scrolls past ` +
+    `rather than being staged. The experience genre runs 16-32; see pinning-and-staging.md`);
 const budgetSrc = TOK ? `${pack}'s copyBudget` : 'engine.md §5';
 if (m.h1Words && m.h1Words > T.headlineMaxWords)
   add('WARN', 'copy', `h1 is ${m.h1Words} words (${budgetSrc} wants ≤${T.headlineMaxWords})`);

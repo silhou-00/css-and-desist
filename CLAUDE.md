@@ -45,6 +45,13 @@ research/scroll/       16 techniques
   specimens/index.html the flat sheet AND launcher for all 16 sections
   _shared/             build-sections.mjs · audit.js · sheet.css
 
+research/composition/  why generated pages read as forced — measured against 13 pro sites
+  section-vocabulary.md  the 22 section archetypes a page is assembled from
+  pinning-and-staging.md pin / mask / scrub — how the experience genre gets its feel
+  grounds-and-rhythm.md  full-bleed ground changes as section punctuation
+  evidence.md            raw probe output, the sample, and the measurement bugs
+  probes/*.mjs           re-runnable Playwright probes
+
 research/captures/     verbatim source articles (both domains)
 taste/ kowalski/ impeccable/    vendor skill packs (npx-managed)
 ```

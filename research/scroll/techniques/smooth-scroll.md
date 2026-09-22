@@ -79,17 +79,47 @@ What is still on you:
 - **Never disable scrolling to run an animation.** Section-locking ("you cannot leave until the
   sequence finishes") is the version of scroll-jacking that draws genuine complaints.
 
-## The honest recommendation
+## The honest recommendation — the scrub test
 
-Ask what it is for. If the page has **scrubbed animation that visibly steps** without it, smooth
-scroll is buying you something. If the page is content with reveals, it is buying you nothing and
-costing you native behaviour, a dependency, and a class of bugs on Safari and in iframes.
+**Measured, 2026-09-22:** of 13 professional sites probed, **2 load Lenis** — `motion.zajno.com`
+and `lenis.dev` itself. Both are the most scrub-dense pages in the sample; zajno has 234 elements
+whose transform changes between two scroll depths. Goji Labs, koto.studio, drakedesign,
+studio-job, admove, museumofmoney and damngoodbrands ship none. See
+`../../composition/evidence.md`.
 
-CSS scroll-driven animations weaken the case further: they are compositor-driven and sample scroll
-at the compositor's rate, so they are already smoother under native scroll than a main-thread
-scrubbed animation is.
+So the rule is not prestige, and it is not "never". It is **scrub density**:
 
-**Default: no smooth scroll.** Add it when a specific scrubbed effect demands it.
+> Native wheel scroll arrives in discrete jumps, so a scrubbed animation advances in steps.
+> Interpolated scroll supplies the in-between values. **If you can see the steps, Lenis removes
+> them. If you cannot, it is a dependency that buys nothing.**
+
+- **A page of reveals and one pinned hero** → native scroll. Adding Lenis costs you native
+  behaviour, CSS `scroll-snap`, a Safari 60fps cap, and iframe breakage, for no visible gain.
+- **A page where half the content is scrubbed** → the steps are visible. Add it.
+
+Check before adding: build the effect on native scroll first and look at it. This is a two-minute
+test and it settles the question for that page.
+
+**An earlier version of this file said "Default: no smooth scroll."** That was too strong — it
+read as a ban rather than a test, and the reference class does use Lenis where the work warrants
+it. The scrub test above replaces it.
+
+### Dialling the feel
+
+The thing to reach for when the scroll is the right idea but the wrong weight:
+
+```js
+const lenis = new Lenis({
+  lerp: 0.1,            // interpolation per frame — THE feel dial.
+                        // lower = heavier/laggier (0.05 syrupy), higher = nearer native (0.2)
+  duration: 1.2,        // seconds to settle. IGNORED when lerp is set — use one or the other
+  wheelMultiplier: 1,   // ground covered per wheel notch
+  touchMultiplier: 1,
+  easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+});
+```
+
+Set `lerp` **or** `duration`, never both.
 
 ## Interaction with the styles
 

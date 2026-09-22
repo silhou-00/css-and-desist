@@ -272,20 +272,35 @@ Technique, not intensity. How much motion is the `MOTION_INTENSITY` dial and the
   **Progress indicators are the exception** — they convey position, which WCAG 2.2 SC 2.3.3 exempts
   as essential. Decoration collapses; a reading-progress bar stays.
 
-### Scroll — CSS first, library by exception
+### Scroll — CSS for reveals, JS for staging
 
-**Scroll-driven CSS animations are the default starting point.** Chrome shipped the API in 115;
-Firefox 158+ and Safari 26+ now support it, **87.22% global** (caniuse,
-`mdn-css_properties_animation-timeline`). They run **off the main
-thread**, which no JavaScript approach can match.
+**Pick by what the page is doing, not by ideology.**
+
+| the page is | use | why |
+|---|---|---|
+| revealing content as it arrives | **CSS** `view()` timelines | free, composited, off the main thread |
+| **pinning, masking or scrubbing** | **JS** — GSAP/ScrollTrigger or Motion | what the reference class actually ships |
+
+**Measured, 2026-09-22:** across 13 professional sites — Goji Labs, motion.zajno, koto.studio,
+drakedesign, lenis.dev, studio-job, admove, museumofmoney, damngoodbrands, gsap.com and
+others — **not one used a CSS scroll-driven animation.** Every `animation-timeline` count was zero.
+The genre is JavaScript or no motion at all. See `research/composition/evidence.md`.
+
+That does not make CSS wrong — for a plain reveal it is still the cheapest correct answer, and it
+is what `research/scroll/sections/` demonstrates. It makes "CSS first, always" wrong, which is what
+this section used to say.
 
 ```css
+/* still the right default for a reveal, and nothing else */
 animation: reveal auto linear both;
 animation-timeline: view();
 animation-range: entry 10% cover 38%;   /* finish early; the default reads as sluggish */
 ```
 
-Reach for a library only when CSS genuinely cannot express the thing. The four real reasons:
+The moment the brief says *pin*, *hold*, *mask*, *uncover* or *scrub*, that is a JS job — see
+`research/composition/pinning-and-staging.md` for the three moves and the pinned-element budget.
+
+Reach for a library when CSS genuinely cannot express the thing. The real reasons:
 
 | need | reach for |
 |---|---|
