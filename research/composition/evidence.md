@@ -97,10 +97,13 @@ animate" from that sample was wrong, and the user corrected it.
 
 The reference class splits:
 
-| genre | examples | vp | motion |
-|---|---|---|---|
-| marketing / conversion | Goji Labs, studio-job, museumofmoney, damngoodbrands | 5–13 | near zero |
-| experience / showcase | zajno, lenis.dev, koto, drakedesign | 7–77 | 16–32 pinned, masking, scrub |
+| genre | revolves around | examples | vp | motion |
+|---|---|---|---|---|
+| `marketing` | the information shown — dashboards, portfolios, docs, product pages | Goji Labs, studio-job, museumofmoney, damngoodbrands | 5–13 | near zero |
+| `experience` | how it moves — scroll transitions are the substance | zajno, lenis.dev, koto, drakedesign | 7–77 | 16–32 pinned, masking, scrub |
+
+The test: **strip every animation — is the page still doing its job?** Yes → `marketing`.
+No → `experience`. See `README.md` for the full definitions.
 
 Pick the genre before reading any target in this folder.
 

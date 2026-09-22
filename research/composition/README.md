@@ -74,12 +74,51 @@ on, sitting in a skill the router does not load on a build.
 
 ## The genre split — read this before using any number here
 
-The reference class divides in two, and they have opposite motion profiles:
+Two profiles, and they have opposite targets. **The axis is what the page revolves around**, not how
+big the company is or whether something is being sold.
 
-- **Marketing / conversion** (Goji Labs, studio-job, museumofmoney, damngoodbrands): 5–13 viewports,
-  near-zero animation, 1–4 grounds. The craft is typography and section rhythm.
-- **Experience / showcase** (zajno, lenis.dev, koto, drakedesign): 7–77 viewports, 16–32 pinned
-  elements, masking and scrubbing. The craft is staging.
+### `marketing` — the page revolves around the information it shows
 
-`cosmic-pk` is aiming at the second and built like neither. Do not average the two profiles —
-picking the genre is the first decision, and it changes every target in these files.
+Dashboards, portfolios, product pages, docs, pricing, admin views, landing pages. **The content is
+the point.** Motion serves legibility and speed and never competes with the thing it is presenting.
+A user came here to *find something out*.
+
+*Do not read the label too narrowly: a dashboard is `marketing` under this definition. Nothing is
+being advertised — the page is simply content-led.*
+
+| | target |
+|---|---|
+| length | 5–13 viewports |
+| grounds | 2–4 |
+| pinned | 0–6 |
+| motion | near zero; reveals at most |
+| craft goes into | typography, section clarity, scan order, density |
+
+Reference: Goji Labs, studio-job, museumofmoney, damngoodbrands.
+
+### `experience` — the page revolves around how it moves
+
+Film and product launches, brand pieces, agency showreels, anything where the scroll transitions
+**are** the substance rather than decoration. More UI than UX. **Strip the motion and the page stops
+having a reason to exist.**
+
+| | target |
+|---|---|
+| length | 7–77 viewports |
+| grounds | 2–10 |
+| pinned | **16–32** |
+| motion | masking, scrubbing, pinned staging |
+| craft goes into | staging, timing, what is held and when |
+
+Reference: motion.zajno, lenis.dev, koto.studio, drakedesign.
+
+### The test
+
+> **Strip every animation. Is the page still doing its job?**
+>
+> Yes → `marketing`. It was content-led all along; motion was seasoning.
+> No → `experience`. The motion was the product.
+
+Answer it in the brief, out loud, before any other decision. Averaging the two profiles is how a
+page ends up as neither — `cosmic-pk` is an `experience` brief built to `marketing` motion targets
+at `experience` length: 25.6 viewports, 8 pinned, 0 masks.

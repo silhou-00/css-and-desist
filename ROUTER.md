@@ -194,9 +194,27 @@ Three rules that come out of it:
 2. **Give it grounds.** 2–4 full-bleed background changes on a marketing page. **Zero is a FAIL**
    in `audit.mjs`: with no ground changes nothing reads as a section, and generous spacing reads as
    emptiness instead of composition.
-3. **Declare the genre.** Marketing (5–13 viewports, near-zero motion, craft in typography) and
-   experience (16–32 pinned elements, masking, scrub) have opposite targets. Averaging them is how
-   a page ends up as neither.
+3. **Declare the genre, out loud, before anything else.** The axis is **what the page revolves
+   around**, and the two profiles have opposite targets:
+
+   | | `marketing` — revolves around the information shown | `experience` — revolves around how it moves |
+   |---|---|---|
+   | is | dashboards, portfolios, product pages, docs, landing pages | launches, brand pieces, showreels |
+   | | *the content is the point; motion serves legibility* | *scroll transitions ARE the substance* |
+   | length | 5–13 vp | 7–77 vp |
+   | grounds | 2–4 | 2–10 |
+   | pinned | 0–6 | **16–32** |
+   | motion | near zero | masking, scrubbing, pinned staging |
+
+   **The test: strip every animation — is the page still doing its job?** Yes → `marketing`.
+   No → `experience`.
+
+   `marketing` is a label, not a description of intent: **a dashboard is `marketing` here** because
+   it is content-led. Nothing is being advertised. Do not reach for hero-and-CTA patterns on one.
+
+   Averaging the two is how a page ends up as neither — a measured failure was an `experience`
+   brief built to `marketing` motion targets at `experience` length: 25.6 viewports, 8 pinned,
+   0 masks.
 
 ---
 
