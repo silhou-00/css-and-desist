@@ -5,6 +5,22 @@ Run before delivering. Every box. If one cannot be honestly ticked, the work is 
 Style-neutral only — the checks that hold under all twelve packs. **Each pack's `## banned` list is
 a second checklist and it outranks this one.** Run both.
 
+## 0a. LOOK at it — before the audit, before anything
+
+```
+node D:/GithubRepo/design-maxxing/engine/look.mjs http://localhost:5173 --shots 4 --mobile
+```
+
+**Then `Read` every PNG it prints.** Not the paths — the images.
+
+- Does anything read as a **section**, or is it content floating in a field?
+- Is anything **held and transformed**, or does it all just scroll past?
+- **Would a designer ship this frame?**
+
+The audit below catches *broken*. Looking catches *bad*, and they are different faults. A real
+delivery passed every box in this file and still had a frame that was two orphaned image-bottoms
+above 350px of nothing — no measurement would have said so.
+
 ## 0. Run the audit — before anything below
 
 ```

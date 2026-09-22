@@ -68,8 +68,8 @@ Platform profiles are stubs until written. Missing file is not an error — proc
 
 | Intent | Runs where | Load |
 |---|---|---|
-| new build | product repo | engine + style pack + **Gate 2.5**. **Not** `design-taste-frontend` — the engine supersedes its sections 0-4, 6-9, 13-14. |
-| redesign existing | product repo | engine + style pack + **Gate 2.5** + `taste/.agents/skills/redesign-existing-projects/SKILL.md` |
+| new build | product repo | engine + style pack + **Gate 2.5** + **Gate 2.7**. **Not** `design-taste-frontend` — the engine supersedes its sections 0-4, 6-9, 13-14. |
+| redesign existing | product repo | engine + style pack + **Gate 2.5** + **Gate 2.7** + `taste/.agents/skills/redesign-existing-projects/SKILL.md` |
 | design spec / handoff | **here** | style pack + `taste/.agents/skills/stitch-design-taste/SKILL.md` → emits `DESIGN.md` |
 | brand identity | **here** | `taste/.agents/skills/brandkit/SKILL.md` |
 | reference images | **here** | `taste/.agents/skills/imagegen-frontend-web/SKILL.md` (web) or `imagegen-frontend-mobile` |
@@ -170,6 +170,33 @@ Do not edit vendor scripts to work around a missing key. `impeccable`'s `generat
 `OPENAI_API_KEY` by design; `taste/`, `kowalski/` and `impeccable/` are SHA-pinned in
 `skills-lock.json` and edits are reverted on the next update. `IMPECCABLE_IMAGE_GEN_FAKE=1` exists to
 exercise the pipeline without spending — it writes a placeholder plus a prompt sidecar.
+
+---
+
+## Gate 2.7 — Composition (every build and redesign)
+
+The packs say how things look. They never said what a page is **made of**, so the agent invented
+layout — and invented layout is what reads as *forced*. `research/composition/` is that missing
+layer, measured against 13 professional sites.
+
+| load | when | cost |
+|---|---|---|
+| `research/composition/section-vocabulary.md` | **always** — name the sections before any CSS | ~700 tok |
+| `research/composition/grounds-and-rhythm.md` | **always** — ground changes are how a page gets sections | ~600 tok |
+| `research/composition/pinning-and-staging.md` | the brief involves scroll staging, pinning or masking | ~800 tok |
+| `research/composition/evidence.md` | only to answer "where does that number come from" | cold |
+
+Three rules that come out of it:
+
+1. **Name the sections first, in order.** A page is a sequence of archetypes —
+   `hero → social proof → features → how it works → showcase → CTA → footer` — not a freehand
+   layout. 6–9 sections is the normal range.
+2. **Give it grounds.** 2–4 full-bleed background changes on a marketing page. **Zero is a FAIL**
+   in `audit.mjs`: with no ground changes nothing reads as a section, and generous spacing reads as
+   emptiness instead of composition.
+3. **Declare the genre.** Marketing (5–13 viewports, near-zero motion, craft in typography) and
+   experience (16–32 pinned elements, masking, scrub) have opposite targets. Averaging them is how
+   a page ends up as neither.
 
 ---
 

@@ -1,0 +1,14 @@
+{
+  "name": "design-maxxing",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Centralised design studio: engine, style packs, scroll techniques, and the audit/look tooling.",
+  "scripts": {
+    "audit": "node engine/audit.mjs",
+    "look": "node engine/look.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.49.0"
+  }
+}
