@@ -201,13 +201,15 @@ Three rules that come out of it:
    |---|---|---|
    | is | dashboards, portfolios, product pages, docs, landing pages | launches, brand pieces, showreels |
    | | *the content is the point; motion serves legibility* | *scroll transitions ARE the substance* |
-   | length | 5–13 vp | 7–77 vp |
+   | length | 5–14 vp | 7–77 vp |
    | grounds | 2–4 | 2–10 |
-   | pinned | 0–6 | **16–32** |
-   | motion | near zero | masking, scrubbing, pinned staging |
+   | pinned | 0–16 | **16–32** |
+   | motion | **subordinate** — reveals, count-ups, chart draws, hover craft | masking, scrubbing, pinned staging |
 
    **The test: strip every animation — is the page still doing its job?** Yes → `marketing`.
-   No → `experience`.
+   No → `experience`. It settles **hierarchy, not quantity** — `marketing` is not a ban on motion.
+   A portfolio in that bucket measured 16 pinned elements and 13 animations. The rule is that motion
+   serves the content and never gates reading it.
 
    `marketing` is a label, not a description of intent: **a dashboard is `marketing` here** because
    it is content-led. Nothing is being advertised. Do not reach for hero-and-CTA patterns on one.

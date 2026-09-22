@@ -80,21 +80,31 @@ big the company is or whether something is being sold.
 ### `marketing` — the page revolves around the information it shows
 
 Dashboards, portfolios, product pages, docs, pricing, admin views, landing pages. **The content is
-the point.** Motion serves legibility and speed and never competes with the thing it is presenting.
-A user came here to *find something out*.
+the point.** A user came here to *find something out*.
 
 *Do not read the label too narrowly: a dashboard is `marketing` under this definition. Nothing is
 being advertised — the page is simply content-led.*
 
+**This is not a ban on motion.** `marketing` says motion is **subordinate**, not absent. A number
+that counts up, a chart that draws in, a project card that lifts and masks on hover, a section that
+reveals as it arrives — all correct here, and often what separates a good data page from a dead one.
+The rule is hierarchy, not quantity:
+
+> Motion **serves** the content — it reveals it, orders it, directs attention to it.
+> It never delays access to it, obstructs it, or competes with it for the eye.
+
+The failure mode is a dashboard where you wait for an animation before you can read a number.
+
 | | target |
 |---|---|
-| length | 5–13 viewports |
+| length | 5–14 viewports |
 | grounds | 2–4 |
-| pinned | 0–6 |
-| motion | near zero; reveals at most |
+| pinned | 0–16 |
+| motion | subordinate — reveals, count-ups, chart draws, hover craft. Nothing that gates reading |
 | craft goes into | typography, section clarity, scan order, density |
 
-Reference: Goji Labs, studio-job, museumofmoney, damngoodbrands.
+Reference: Goji Labs (7.9 vp, minimal), **drakedesign — a portfolio at 7.7 vp with 16 pinned
+elements and 13 animations**, admove (13.6 vp, 9 pinned), studio-job, damngoodbrands.
 
 ### `experience` — the page revolves around how it moves
 
@@ -107,17 +117,21 @@ having a reason to exist.**
 | length | 7–77 viewports |
 | grounds | 2–10 |
 | pinned | **16–32** |
-| motion | masking, scrubbing, pinned staging |
+| motion | masking, scrubbing, pinned staging — the motion IS the content |
 | craft goes into | staging, timing, what is held and when |
 
-Reference: motion.zajno, lenis.dev, koto.studio, drakedesign.
+Reference: motion.zajno, lenis.dev, koto.studio.
 
 ### The test
 
 > **Strip every animation. Is the page still doing its job?**
 >
-> Yes → `marketing`. It was content-led all along; motion was seasoning.
+> Yes → `marketing`. The content carried it; motion was serving.
 > No → `experience`. The motion was the product.
+
+The test settles **hierarchy, not quantity.** Passing it does not mean the page should be still — a
+portfolio in this bucket runs 16 pinned elements. It means that when motion and content compete,
+content wins.
 
 Answer it in the brief, out loud, before any other decision. Averaging the two profiles is how a
 page ends up as neither — `cosmic-pk` is an `experience` brief built to `marketing` motion targets
