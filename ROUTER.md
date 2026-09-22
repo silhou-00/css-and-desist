@@ -68,8 +68,8 @@ Platform profiles are stubs until written. Missing file is not an error — proc
 
 | Intent | Runs where | Load |
 |---|---|---|
-| new build | product repo | engine + style pack + **Gate 2.5** + **Gate 2.7**. **Not** `design-taste-frontend` — the engine supersedes its sections 0-4, 6-9, 13-14. |
-| redesign existing | product repo | engine + style pack + **Gate 2.5** + **Gate 2.7** + `taste/.agents/skills/redesign-existing-projects/SKILL.md` |
+| new build | product repo | engine + style pack + **Gate 2.5** + **Gate 2.7** + **Gate 2.8**. **Not** `design-taste-frontend` — the engine supersedes its sections 0-4, 6-9, 13-14. |
+| redesign existing | product repo | engine + style pack + **Gate 2.5** + **Gate 2.7** + **Gate 2.8** + `taste/.agents/skills/redesign-existing-projects/SKILL.md` |
 | design spec / handoff | **here** | style pack + `taste/.agents/skills/stitch-design-taste/SKILL.md` → emits `DESIGN.md` |
 | brand identity | **here** | `taste/.agents/skills/brandkit/SKILL.md` |
 | reference images | **here** | `taste/.agents/skills/imagegen-frontend-web/SKILL.md` (web) or `imagegen-frontend-mobile` |
@@ -197,6 +197,38 @@ Three rules that come out of it:
 3. **Declare the genre.** Marketing (5–13 viewports, near-zero motion, craft in typography) and
    experience (16–32 pinned elements, masking, scrub) have opposite targets. Averaging them is how
    a page ends up as neither.
+
+---
+
+## Gate 2.8 — Generators (every build and redesign)
+
+**The packs are a filter. These are the generator.** A `## banned` list stops bad output; it never
+produces good output. This catalogue was built to supersede the vendor skills and then excluded
+them from the build path — so a run loaded only the filter, broke no rules, and had no ideas. That
+is the mechanism behind output that reads as *forced*.
+
+| load | when | cost |
+|---|---|---|
+| `taste/.agents/skills/high-end-visual-design/SKILL.md` | **every build and redesign** | ~2.7K tok |
+| `kowalski/.agents/skills/emil-design-eng/SKILL.md` | `MOTION_INTENSITY ≥ 4`, or any scroll / animation intent | ~7K tok |
+
+What they carry that nothing else here does:
+
+- **high-end-visual-design** — §3 *Creative Variance Engine*, §4 *Haptic Micro-Aesthetics*,
+  §5 *Motion Choreography*. This is where variety comes from. It is also where to push
+  `DESIGN_VARIANCE` above baseline instead of leaving it there by default.
+- **emil-design-eng** — *Animation Decision Framework*, *Spring Animations*, *CSS Transform
+  Mastery*, **clip-path for Animation**, *Stagger Animations*. A measured page scored **zero**
+  clip-path animations while this skill — containing a section on exactly that — sat unrouted.
+
+**The pack still outranks them.** A pack's `## banned` list is a hard filter over anything these
+propose, and when they collide you say so rather than splitting the difference. The filter survives;
+it just stops being the only input.
+
+Both are Class A — they are guidance, not code, and run wherever the job runs.
+
+Still **not** routed: `design-taste-frontend` (88KB / ~22K tok) except its lines 365-508 for GSAP
+scroll skeletons, and `gpt-taste`, whose bento and variance rules the pack catalogue supersedes.
 
 ---
 
