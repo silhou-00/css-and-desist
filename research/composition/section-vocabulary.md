@@ -93,8 +93,37 @@ The composition paragraph is worth the most per word. Refero on Apple:
 That single paragraph carries section rhythm, ground alternation, scale relationships and restraint
 — more usable direction than a banned list of the same length.
 
+## Where to look
+
+Two kinds of reference, and confusing them is how a design job becomes a shopping trip.
+
+**Pattern references — look, name the archetype, then build it.** No code leaves these.
+
+| source | what it is good for |
+|---|---|
+| `reactbits.dev/pro/blocks` | the 22 archetypes above, and how much variety each needs |
+| `framer.com/marketplace/components/` | the same vocabulary under different category names — a cross-check |
+| `wix.com/website/templates` | whole-page assemblies: which archetypes co-occur, and in what order |
+| `styles.refero.design/` | the `DESIGN.md` format above, and composition paragraphs worth more per word than any banned list |
+| `svgator.com/blog/website-animation-examples-and-effects/` | motion vocabulary — named effects, and kinetic type in particular |
+
+**Component libraries — the same use, plus code is available on terms.** Browse them to *identify*
+an archetype and see it moving, which is something a static gallery cannot give you:
+
+`obsidianui.dev` · `ui.watermelon.sh` · `bklit.com` · `rareui.com` — plus one
+listed in `research/components/local-sources.md`
+
+Whether you may install one, replicate it, or neither is **not** decided here — see
+`research/components/registry.md`. The four above install; the fifth has its own notes there.
+
+**Check `research/components/README.md` first.** Nineteen components from these libraries are
+already replicated and catalogued with their mechanisms. A solved archetype beats a browsed one,
+and it costs one table read instead of five site visits.
+
 ## Sources
 
 - React Bits Pro — Animated Blocks, category counts read off the filter chips, 2026-09-22
 - Framer Marketplace — Components, category list, 2026-09-22
 - Refero Styles — `DESIGN.md` format, Apple iPhone Duo entry, 2026-09-22
+- Component libraries — obsidianui, watermelon, bklit, rareui, and one further; endpoints probed
+  2026-09-24, catalogued in `research/components/`

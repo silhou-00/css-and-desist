@@ -16,6 +16,7 @@ a human, and reading one costs more than the entire engine.
 | `research/scroll/sections/<name>.html` | ~8KB — a live, scrollable demonstration |
 | `research/specimens/*.html`, `research/scroll/specimens/*.html` | the launcher sheets |
 | `research/styles/_shared/_audit-selftest.html` | the auditor's negative control — deliberately broken, must report 7 FAIL |
+| `research/components/src/**/*.tsx` | 19 replicated components, 3,135 lines (~37K). The mechanism of each is one row in `research/components/README.md`. Open a file only when you are building that one component |
 | any `refs/` image, `assets/` frame, or `.jpg` | |
 
 `cat`-ing one of these blows the re-roll budget the load order below exists to protect. If you need
@@ -68,8 +69,8 @@ Platform profiles are stubs until written. Missing file is not an error — proc
 
 | Intent | Runs where | Load |
 |---|---|---|
-| new build | product repo | engine + style pack + **Gate 2.5** + **Gate 2.7** + **Gate 2.8**. **Not** `design-taste-frontend` — the engine supersedes its sections 0-4, 6-9, 13-14. |
-| redesign existing | product repo | engine + style pack + **Gate 2.5** + **Gate 2.7** + **Gate 2.8** + `taste/.agents/skills/redesign-existing-projects/SKILL.md` |
+| new build | product repo | engine + style pack + **Gate 2.5** + **Gate 2.6** + **Gate 2.7** + **Gate 2.8**. **Not** `design-taste-frontend` — the engine supersedes its sections 0-4, 6-9, 13-14. |
+| redesign existing | product repo | engine + style pack + **Gate 2.5** + **Gate 2.6** + **Gate 2.7** + **Gate 2.8** + `taste/.agents/skills/redesign-existing-projects/SKILL.md` |
 | design spec / handoff | **here** | style pack + `taste/.agents/skills/stitch-design-taste/SKILL.md` → emits `DESIGN.md` |
 | brand identity | **here** | `taste/.agents/skills/brandkit/SKILL.md` |
 | reference images | **here** | `taste/.agents/skills/imagegen-frontend-web/SKILL.md` (web) or `imagegen-frontend-mobile` |
@@ -79,6 +80,22 @@ Platform profiles are stubs until written. Missing file is not an error — proc
 | scroll narrative | product repo | as above with `techniques/scrollytelling.md`; content sequencing, not a visual device |
 | GSAP scroll skeletons | product repo | `design-taste-frontend` **lines 365-508 only** — sticky-stack / horizontal-pan / scroll-reveal, the one part of that skill not merged into the engine |
 | name an effect | either | `kowalski/.agents/skills/animation-vocabulary/SKILL.md` |
+
+### Declare the genre here, before any later gate
+
+The genre is the first thing every gate after this one filters on — assets, components and
+composition all branch on it — so it is settled at Gate 2 and quoted in the brief, not discovered
+at 2.7.
+
+| | `marketing` — revolves around the information shown | `experience` — revolves around how it moves |
+|---|---|---|
+| is | dashboards, portfolios, product pages, docs, landing pages | launches, brand pieces, showreels |
+| motion | **subordinate** — serves the content, never gates reading it | masking, scrubbing, pinned staging — the motion IS the content |
+
+**The test: strip every animation — is the page still doing its job?** Yes → `marketing`.
+No → `experience`. Gate 2.7 holds the numeric targets; this is only the declaration.
+
+---
 
 ## Gate 2.5 — Assets (every build and redesign, before any code)
 
@@ -173,6 +190,79 @@ exercise the pipeline without spending — it writes a placeholder plus a prompt
 
 ---
 
+## Gate 2.6 — Components (when the brief names a component-shaped section)
+
+Before inventing a component, check whether the archetype is already solved. Nineteen are, copied
+into this repo with their sources and their mechanisms.
+
+| load | when | cost |
+|---|---|---|
+| `research/components/README.md` | **always, when this gate fires** — the catalogue | ~1.2K tok |
+| `research/components/registry.md` | only if the archetype is **not** catalogued | ~900 tok |
+| `research/components/local-sources.md` | **whenever it exists** — it carries a fifth source library and its handling notes, which are not in `registry.md` | ~500 tok |
+| `research/components/src/<repo>/<file>.tsx` | only the one component you are building | varies |
+
+**Never run an install command here.** design-maxxing has no React, no Tailwind and no
+`components.json`. Every command this gate produces is **handoff text**, written into the product
+repo's `DESIGN.md` for that repo to run.
+
+### The two lanes
+
+| library | lane | form |
+|---|---|---|
+| obsidianui · watermelon · bklit | install | `npx shadcn@latest add https://www.obsidianui.dev/r/{name}.json` |
+| rareui | install | `npx shadcn@latest add swamimalode07/rare-ui/{name}` |
+| a fifth source library | see `research/components/local-sources.md` | that file carries its endpoints and its handling notes |
+
+Replicate: open → read source → **copy the mechanism verbatim** → re-token the surface against the
+pack's `tokens.json` → write into the product repo with a header saying what was dropped and which
+pack rule forced it. No `registries` entry.
+
+**This gate needs the pack.** Gate 2's routing loads the style pack for a build, so `tokens.json` is
+in hand here even though Gate 3 is where a pack gets *chosen*. If the pack is still open, select
+components by mechanism now and re-token after Gate 3 — never ship a component carrying its
+source's colours, radii or type.
+
+A pack's `## banned` list outranks the source component. State the collision; do not split the
+difference.
+
+### By genre
+
+The genre was declared at Gate 2. Filter the catalogue with it — the two profiles want opposite
+halves of it.
+
+**`experience`** — take the staging inventory: `world-section` (`circle()` mask), `plate-stack`
+(sticky plate stack), `iris-section` (iris that **holds**), `coda` (per-line box reveal), `gallery`
+(four-column parallax), `blur-passage` (scrubbed blur).
+
+These six move the two numbers Gate 2.7 measures. `probe-motion.mjs` has cosmic-pk at **0 changing
+`clip-path`** against zajno's 19, and the pinned target is 16–32. Four of the six are clip-path or
+mask devices, and two are pinning devices — this gate is where those targets get met with parts
+instead of invention.
+
+**`marketing`** — take the content-bearing inventory: `card-split-accordian`,
+`expandable-event-card`, `github-activity`, `grid-reveal`, `figures` (count-up bound to scroll, not
+a timer), `staff-section` (grid lift), plus obsidianui `text-stream` and bklit's charts.
+
+The rejection test for this genre is one question: **does the component delay reading?** If yes it
+is out, however good it looks. Motion is subordinate here, not absent.
+
+### The cap
+
+**Consult `README.md` only. Never fetch a library index mid-build.** Not catalogued → build it, and
+let it earn an entry afterwards. Browsing five libraries per section is how a design job turns into
+a shopping trip and the page ends up assembled from other people's decisions.
+
+Decline an install you are entitled to make when the component is trivial — `staff-section.tsx`
+declines obsidianui because the whole thing is four lines of `useTransform`.
+
+### Output
+
+One section in `DESIGN.md`: install-these (with commands), replicate-these (with sources), and for
+each replication the one-line mechanism. That is the product repo's to act on.
+
+---
+
 ## Gate 2.7 — Composition (every build and redesign)
 
 The packs say how things look. They never said what a page is **made of**, so the agent invented
@@ -186,36 +276,6 @@ layer, measured against 13 professional sites.
 | `research/composition/pinning-and-staging.md` | the brief involves scroll staging, pinning or masking | ~800 tok |
 | `research/composition/evidence.md` | only to answer "where does that number come from" | cold |
 
-### Component sources — replicate exactly, then re-token
-
-**Do not paraphrase a component.** The quality of a good one lives in details that do not survive
-being described: the easing curve, the stagger offsets, the hover / focus / disabled states, what
-happens mid-transition. "Inspired by the technique" reliably produces something vaguely like the
-thing and good at none of it — the same failure mode as every other abstract instruction in this
-repo.
-
-The method that works, and the one these libraries are built for:
-
-> **Copy the mechanism verbatim. Re-token the surface.**
-> Structure, timing and states come across unchanged. Colours, radii, type and spacing are swapped
-> for the pack's tokens. That substitution is the one a shadcn-style component is designed to accept,
-> so fidelity and pack coherence are not in tension.
-
-| source | licence | verified |
-|---|---|---|
-| [Watermelon UI](https://ui.watermelon.sh) | **MIT** — `github.com/WatermelonCorp/watermelon-platform` | 2026-09-24 |
-| [Obsidian UI](https://www.obsidianui.dev/components) | **MIT** — `gitlab.com/Atharvsinh-codez/ObsidianUI` | 2026-09-24 |
-| [Rare UI](https://www.rareui.com/components) | ships via `shadcn CLI` — copy-in is the distribution model | 2026-09-24 |
-| [React Bits](https://reactbits.dev) | already the source of `section-vocabulary.md`'s archetypes | — |
-
-**Record the source and licence in the brief**, and keep any MIT notice in the file header. It costs
-a comment line and it is how a future revision finds the original when the component needs updating.
-
-**Check the licence before copying anything not on that list.** Not every component site permits
-reproduction — some explicitly forbid it in their terms while showing the source on the page. A
-library being viewable is not a licence. If the terms forbid copying, it is reference only,
-whatever the component looks like.
-
 Three rules that come out of it:
 
 1. **Name the sections first, in order.** A page is a sequence of archetypes —
@@ -224,8 +284,8 @@ Three rules that come out of it:
 2. **Give it grounds.** 2–4 full-bleed background changes on a marketing page. **Zero is a FAIL**
    in `audit.mjs`: with no ground changes nothing reads as a section, and generous spacing reads as
    emptiness instead of composition.
-3. **Declare the genre, out loud, before anything else.** The axis is **what the page revolves
-   around**, and the two profiles have opposite targets:
+3. **The genre was declared at Gate 2.** These are its numeric targets — the axis is **what the
+   page revolves around**:
 
    | | `marketing` — revolves around the information shown | `experience` — revolves around how it moves |
    |---|---|---|

@@ -52,6 +52,11 @@ research/composition/  why generated pages read as forced — measured against 1
   evidence.md            raw probe output, the sample, and the measurement bugs
   probes/*.mjs           re-runnable Playwright probes
 
+research/components/   already-replicated components, with their sources
+  README.md            the catalogue — 19 components, mechanism + genre fit per row
+  registry.md          the five libraries, endpoints, install-vs-replicate
+  src/<repo>/*.tsx     NEVER READ in bulk. Read-only snapshots from the product repos
+
 research/captures/     verbatim source articles (both domains)
 taste/ kowalski/ impeccable/    vendor skill packs (npx-managed)
 ```
@@ -69,6 +74,11 @@ list is a hard filter that outranks any vendor skill.
 **Never read a browser artifact.** `modules.html`, `page.html`, `sections/*.html`, the specimen
 sheets and anything in `refs/` or `assets/` exist to be *looked at*. Reading one costs more than the
 whole engine. Values live in `tokens.json`; rules live in `style.md`. ROUTER opens with the full list.
+
+**`research/components/src/` follows the same rule.** 19 files, 3,135 lines (~37K tokens). They are
+there so a solved component is *findable*, not so it is *loaded* — each one's mechanism is a row in
+`research/components/README.md`. Open a single file only when building that single component. These
+are read-only copies; the originals live in the product repos and edits here never travel back.
 
 **Everything rendered is generated.** `tokens.json` is the source of truth for a pack;
 `sections.json` for a scroll technique. Edit the source and rebuild — hand edits to the HTML are

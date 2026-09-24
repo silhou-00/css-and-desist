@@ -3,6 +3,7 @@ output/*
 !output/.gitkeep
 briefs/*
 !briefs/.gitkeep
+research/components/local-sources.md
 
 # ── third-party reference images downloaded from source articles ──
 # Every source URL is recorded in research/styles/<pack>/reference.md.
