@@ -186,6 +186,36 @@ layer, measured against 13 professional sites.
 | `research/composition/pinning-and-staging.md` | the brief involves scroll staging, pinning or masking | ~800 tok |
 | `research/composition/evidence.md` | only to answer "where does that number come from" | cold |
 
+### Component sources — replicate exactly, then re-token
+
+**Do not paraphrase a component.** The quality of a good one lives in details that do not survive
+being described: the easing curve, the stagger offsets, the hover / focus / disabled states, what
+happens mid-transition. "Inspired by the technique" reliably produces something vaguely like the
+thing and good at none of it — the same failure mode as every other abstract instruction in this
+repo.
+
+The method that works, and the one these libraries are built for:
+
+> **Copy the mechanism verbatim. Re-token the surface.**
+> Structure, timing and states come across unchanged. Colours, radii, type and spacing are swapped
+> for the pack's tokens. That substitution is the one a shadcn-style component is designed to accept,
+> so fidelity and pack coherence are not in tension.
+
+| source | licence | verified |
+|---|---|---|
+| [Watermelon UI](https://ui.watermelon.sh) | **MIT** — `github.com/WatermelonCorp/watermelon-platform` | 2026-09-24 |
+| [Obsidian UI](https://www.obsidianui.dev/components) | **MIT** — `gitlab.com/Atharvsinh-codez/ObsidianUI` | 2026-09-24 |
+| [Rare UI](https://www.rareui.com/components) | ships via `shadcn CLI` — copy-in is the distribution model | 2026-09-24 |
+| [React Bits](https://reactbits.dev) | already the source of `section-vocabulary.md`'s archetypes | — |
+
+**Record the source and licence in the brief**, and keep any MIT notice in the file header. It costs
+a comment line and it is how a future revision finds the original when the component needs updating.
+
+**Check the licence before copying anything not on that list.** Not every component site permits
+reproduction — some explicitly forbid it in their terms while showing the source on the page. A
+library being viewable is not a licence. If the terms forbid copying, it is reference only,
+whatever the component looks like.
+
 Three rules that come out of it:
 
 1. **Name the sections first, in order.** A page is a sequence of archetypes —
