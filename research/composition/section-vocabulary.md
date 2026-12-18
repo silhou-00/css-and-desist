@@ -51,12 +51,12 @@ subsequent decision is scoped to a section that already has a job.
 **Most pages are 6–9 sections.** That matches the measured 5–13 viewports for the marketing genre.
 More than about ten and the page is a site pretending to be a page.
 
-**Vary the archetype.** Four `features` blocks in a row is the uniform rhythm `editorial` bans and
+**Vary the archetype.** Four `features` blocks in a row is uniform rhythm, and
 the thing that makes a page feel like a template. Adjacent sections should differ in *kind*, not
 just in content.
 
-**One CTA archetype per page.** Repeating the same decision in three places reads as nagging;
-`engine.md` §5 already bans two CTAs with the same intent.
+**One CTA archetype per page.** Repeating the same decision in three places reads as nagging.
+Two CTAs with the same intent are one too many.
 
 ## What the packs should carry
 

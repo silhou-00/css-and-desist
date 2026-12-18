@@ -65,7 +65,7 @@ The playhead is the scroll offset, not a clock. This is what makes a pinned stag
 rather than triggered.
 
 Every one of the 12 sites measured does this in **JavaScript**. Zero use CSS scroll-driven
-animations. See `../scroll/techniques/` for the technique files and `evidence.md` for the number.
+animations. See `evidence.md` for the number.
 
 ## Where Lenis belongs
 
@@ -109,4 +109,4 @@ capped at 60fps on Safari and dies over iframes.
 
 - `probes/probe-motion.mjs`, run 2026-09-22 — the table above
 - `lenis.dev` and the Lenis README — options, limitations
-- `kowalski/.agents/skills/emil-design-eng/SKILL.md` — clip-path, transforms, springs, stagger
+- `vendor/emil/skills/emil-design-eng/SKILL.md` — clip-path, transforms, springs, stagger

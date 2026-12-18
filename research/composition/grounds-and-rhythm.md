@@ -45,7 +45,7 @@ Rules that hold across the sample:
 spans `100vw`.
 
 **Land it on a section boundary.** A ground change mid-section reads as a rendering error. This is
-the same idea as the theme-lock in `engine/preflight.md` — one theme per section, no flips
+the same idea as a theme lock — one theme per section, no flips
 mid-scroll.
 
 **2–4 for a marketing page.** 10 is zajno, a 77-viewport experience piece. Below 2 the page has no
@@ -64,15 +64,15 @@ Ground changes are the coarsest signal. Two more, both measurable:
 
 **Density alternation.** A dense section (a stat row, a logo wall, a bento grid) next to a sparse
 one (a single pull quote, one full-bleed image) creates rhythm without any colour change. Four
-equally dense sections in a row is the uniform rhythm `editorial` bans.
+equally dense sections in a row is uniform rhythm, and reads as a template.
 
-**Width alternation.** Contained → full-bleed → contained. `engine/preflight.md` already requires
+**Width alternation.** Contained → full-bleed → contained. Aim for
 ≥4 layout families across 8 sections; ground and width changes are two of the cheapest families to
 vary.
 
 ## The check
 
-`engine/audit.mjs` now counts grounds. Thresholds:
+`tools/audit.mjs` now counts grounds. Thresholds:
 
 - **FAIL** — a page over 4 viewports with 0 grounds
 - **WARN** — over 8 viewports with only 1
@@ -80,7 +80,7 @@ vary.
 Run it against any built page:
 
 ```
-node D:/GithubRepo/design-maxxing/engine/audit.mjs http://localhost:5173 --pack <name>
+node D:/GithubRepo/design-maxxing/tools/audit.mjs http://localhost:5173 --lane landing
 ```
 
 ## Sources

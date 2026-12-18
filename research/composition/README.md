@@ -1,5 +1,9 @@
 # research/composition
 
+> **Historical note.** This study was written about the style packs that this repo used to hold (tag
+> `v1-presets`). Where it says "the packs", "the engine" or a ROUTER gate, read it as the reason they
+> were replaced. The measurements, the genre split and the section vocabulary still apply.
+
 Why generated pages read as *forced* when every individual rule is satisfied — and what the
 professional reference class actually does differently. Measured, not asserted: every number here
 comes from `probes/`, which you can re-run.

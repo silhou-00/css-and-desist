@@ -8,8 +8,3 @@
 *.mp4 binary
 *.woff binary
 *.woff2 binary
-
-# vendor packs are SHA-pinned — commit byte-for-byte, no line-ending normalisation
-taste/**     -text
-kowalski/**  -text
-impeccable/** -text

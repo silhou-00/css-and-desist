@@ -1,46 +1,35 @@
 # design-maxxing
 
-A centralised design studio for Claude Code. A product repo hands over a brief; this folder supplies
-visual direction, assets, tokens and specs, then installs the skills the product repo needs to build
-and audit the result.
+A design studio for Claude Code. A product repo brings a brief; this repo picks the right open-source
+design skill for that kind of page, runs it step by step, and checks the result in a real browser.
 
-**Start at [`ROUTER.md`](ROUTER.md).** It holds the gates, the style-pack catalogue, the Class A/B
-split and the load order. [`CLAUDE.md`](CLAUDE.md) has the full layout and the rules.
+```
+git clone <this repo> && cd design-maxxing
+npm install && npx playwright install chromium
+node sync.mjs          # fetch the pinned skills into vendor/
+```
 
-## What's in here
+Then read [`ROUTER.md`](ROUTER.md).
 
-| | |
+| Page | Built with |
 |---|---|
-| `engine/` | Layer 1 — style-neutral build rules, the ship checklist, and `audit.mjs`, which measures a built page against its pack and asset plan |
-| `research/styles/` | 12 style packs, each with hot rules, `tokens.json`, module specs and a rendered specimen — bento · brutalism · editorial · flat · glassmorphism · hand-drawn · minimalism · modernism · neo-brutalism · neumorphism · skeuomorphism · swiss |
-| `research/scroll/` | 16 scroll techniques with live self-auditing demos, a scenario guide for pairing them with the packs, and a library / authoring-tool reference |
-| `research/captures/` | verbatim source articles both domains were built from |
-| `platform/` | web · ios · android profiles |
-| `install-class-b.mjs` | installs the in-repo skills a product repo needs |
+| Landing and marketing | [taste-skill](https://github.com/Leonxlnx/taste-skill) |
+| Dashboards | [baseline-ui](https://github.com/ibelick/skills) + [dashboard-design](https://github.com/abdiraimov-otabek/dashboard-design-skill) |
+| Other app screens | [impeccable](https://github.com/pbakaus/impeccable) |
 
-## Running the audit
+Around those: [extract-taste](https://github.com/ibelick/skills) for a direction from any reference,
+[Emil Kowalski's skills](https://github.com/emilkowalski/skills) for prototypes and motion,
+[unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky (CC BY 4.0),
+[make-interfaces-feel-better](https://github.com/jakubkrehel/make-interfaces-feel-better),
+[web-design-guidelines](https://github.com/vercel-labs/agent-skills) and
+[imagegen-skills](https://github.com/Leonxlnx/imagegen-skills). Exact versions and licences are in
+[`sources.json`](sources.json). None of their files are copied into this repo.
 
-From a product repo with a dev server up:
+## Checking a page
 
 ```
-node D:/GithubRepo/design-maxxing/engine/audit.mjs http://localhost:5173 --pack editorial
+node tools/audit.mjs http://localhost:5173 --lane dashboard
+node tools/look.mjs http://localhost:5173 --mobile --blur
 ```
 
-It reports density, dead viewports, gutter symmetry, page length across four breakpoints, smallest
-rendered font, tap targets, scroll-technique spread, `prefers-reduced-motion`, unreplaced
-placeholders, and the mechanically checkable half of the pack's banned list. Requires `playwright`
-resolvable from the product repo.
-
-## Not in this repo
-
-- **`briefs/` and `output/`** — product briefs and generated artifacts are client work and stay local.
-  The folders are kept so the structure clones intact.
-- **`research/styles/*/refs/`** — reference images downloaded from the source articles. Every URL is
-  in each pack's `reference.md`; the copies aren't ours to redistribute.
-
-## Third-party skill packs
-
-`taste/`, `kowalski/` and `impeccable/` are vendored skill packs from other authors, committed so a
-fresh clone works. They are SHA-pinned in their `skills-lock.json` files and are never edited here —
-see the rules in `CLAUDE.md`. Sources: [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill),
-[emilkowalski/skill](https://github.com/emilkowalski/skill), and Impeccable.
+The earlier version, with 12 style packs, is at the tag `v1-presets`.

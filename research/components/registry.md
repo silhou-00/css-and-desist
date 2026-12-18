@@ -1,7 +1,7 @@
 # Component registries
 
-Where component code comes from, and what you are allowed to do with it. Read when Gate 2.6 fires
-and the archetype you need is not already in `README.md`.
+Where component code comes from, and what you are allowed to do with it. Read when a section
+is shaped like a known component and the archetype you need is not already in `README.md`.
 
 **Every command here is handoff text.** design-maxxing has no React, no Tailwind and no
 `components.json` — `package.json` holds Playwright and nothing else. Commands are emitted into the
@@ -78,12 +78,12 @@ it was preferred.
 2. **Read the source** — registry JSON if free, the live page if pro.
 3. **Name the mechanism in one line**, then copy it verbatim. If you cannot name it you have not
    understood it yet, and what follows will be a paraphrase — the failure the rule above describes.
-4. **Re-token the surface** against the pack's `tokens.json`. No zinc, no hex, no `rounded-4xl`
+4. **Re-token the surface** against the product's `DESIGN.md`. No zinc, no hex, no `rounded-4xl`
    carried over. Structure, timing and states come across unchanged.
 5. **Write it into the product repo** with a header saying what was kept, what was dropped, and
-   which pack rule forced it. No `registries` entry.
+   which rule forced it. No `registries` entry.
 
-A pack's `## banned` list outranks the source component. When they collide, say so out loud in the
+The brief and the product's `DESIGN.md` outrank the source component. When they collide, say so out loud in the
 header rather than splitting the difference — `plate-stack.tsx` is the worked example.
 
 ## The cap
@@ -101,6 +101,6 @@ not justify a dependency — see `staff-section.tsx`, which declines an install 
 React Bits, Framer's marketplace, Wix templates, refero and SVGator are **not** code sources. They
 are where section archetypes and motion vocabulary come from, and they live in
 `research/composition/section-vocabulary.md`. Do not install from them; do not replicate from them.
-Look, name the archetype, then build it from the packs.
+Look, name the archetype, then build it in the product's own style.
 
-Lenis and GSAP are runtime libraries, covered in `research/scroll/libraries.md`.
+Lenis and GSAP are runtime libraries, not component sources.

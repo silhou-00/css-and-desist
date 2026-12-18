@@ -1,0 +1,51 @@
+{
+  "$comment": "Every library the studio uses, pinned. Add one: add an entry, run 'node sync.mjs'. Bump one: 'node sync.mjs --outdated', read the upstream diff, change commit, run sync again.",
+  "sources": {
+    "taste-skill": {
+      "repo": "https://github.com/Leonxlnx/taste-skill", "commit": "952435f63acece7d2fcb4b4d3c1786c1c43603e0", "license": "MIT",
+      "skills": { "design-taste-frontend": "skills/taste-skill" }
+    },
+    "impeccable": {
+      "repo": "https://github.com/pbakaus/impeccable", "commit": "c4e8ace6101d33025a047676096752e8d470cc74", "license": "Apache-2.0",
+      "skills": { "impeccable": ".claude/skills/impeccable" },
+      "agents": ".claude/agents"
+    },
+    "emil": {
+      "repo": "https://github.com/emilkowalski/skills", "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95", "license": "MIT",
+      "skillsDir": "skills"
+    },
+    "ibelick": {
+      "repo": "https://github.com/ibelick/skills", "commit": "9cbc21ecaadc099e4ba6478b051b615cbe9d066a", "license": "MIT",
+      "skillsDir": "skills"
+    },
+    "dashboard-design": {
+      "repo": "https://github.com/abdiraimov-otabek/dashboard-design-skill", "commit": "16253ae8fdb9a04c397baa3f58afc1de90b82d06", "license": "MIT",
+      "skills": { "dashboard-design": "skills/dashboard-design" }
+    },
+    "unslop": {
+      "repo": "https://github.com/heydamir/unslop", "commit": "896748a3220f50b16070b065941d9abba9e9b4f3", "license": "CC-BY-4.0 (keep the author credit in any copy)",
+      "skills": { "unslop": "skills/unslop" }
+    },
+    "interfaces-feel-better": {
+      "repo": "https://github.com/jakubkrehel/make-interfaces-feel-better", "commit": "10f53d8368fdb7c28c3116ce33dc337d29a3e034", "license": "MIT",
+      "skills": { "make-interfaces-feel-better": "skills/make-interfaces-feel-better" }
+    },
+    "vercel": {
+      "repo": "https://github.com/vercel-labs/agent-skills", "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97", "license": "MIT (stated in README)",
+      "skills": { "web-design-guidelines": "skills/web-design-guidelines" }
+    },
+    "imagegen": {
+      "repo": "https://github.com/Leonxlnx/imagegen-skills", "commit": "beb16b0d0f4dae9a6f5cb04ea41e97b93a54ab8e", "license": "MIT",
+      "skillsDir": "skills"
+    }
+  },
+  "lanes": {
+    "landing": ["design-taste-frontend"],
+    "dashboard": ["baseline-ui", "dashboard-design"],
+    "app": ["impeccable"]
+  },
+  "parts": {
+    "img-auto-parallax": { "repo": "https://github.com/made-in-common/img-auto-parallax", "license": "MIT", "install": "npm i img-auto-parallax", "use": "depth parallax on a photo; ship a precompiled depth map (src-depth) so no model downloads in the visitor's browser" },
+    "affectui": { "repo": "https://github.com/flohoeller/affectui", "license": "MIT (free items only)", "use": "UI for AI-agent products. Only the items in the public repo are free; the Pro items are paid, do not use them" }
+  }
+}

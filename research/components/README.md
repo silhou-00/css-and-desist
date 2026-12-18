@@ -35,7 +35,7 @@ what they are given.
 ### Masking and staging — the `experience` inventory
 
 These six are the measured gap. `probes/probe-motion.mjs` puts cosmic-pk at **0 changing
-`clip-path`** against zajno's 19, and Gate 2.7 wants pinned counts of 16–32. This is where those
+`clip-path`** against zajno's 19, and an `experience` page wants pinned counts of 16–32. This is where those
 numbers come from.
 
 | component | source | mechanism | genre |

@@ -77,7 +77,7 @@ so it counted lazy-load and layout shifts as scroll-scaling. Probe 3 was written
 found the true counts are 9 / 0 / 0. The column was deleted.
 
 The lesson is the one this repo keeps relearning: a red number in a report is a question, not a
-verdict. Two earlier audits in `engine/audit.mjs` had the same shape of error — a viewport height
+verdict. Two earlier audits in `tools/audit.mjs` had the same shape of error — a viewport height
 of `width × 0.62` that made a normal page look 3.5× longer on mobile, and a motion check that
 counted timeline *functions* instead of keyframes and called a four-technique page monotone.
 

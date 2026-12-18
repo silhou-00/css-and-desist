@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>audit fixture</title>
+<!-- The control. audit.mjs --lane dashboard must report 0 fail and 0 warn. The chart breaks every ui rule on purpose: data graphics are exempt. -->
+<style>*{box-sizing:border-box;margin:0}body{font:16px/24px system-ui;padding:24px 24px 24px 240px;background:#fff;color:#222}.c{border:1px solid #ddd;padding:16px;height:64px}
+main{display:grid;gap:16px;margin-top:32px}nav{display:flex;gap:8px}button{height:48px;min-width:48px;padding:0 16px;border:0;color:#fff;background:#1d4ed8}
+[data-viz]{display:flex;gap:5px}[data-viz] i{width:32px;height:32px;background:#e11d48}aside{position:absolute;left:0;top:0;width:216px;height:100vh;padding:24px;background:#f3f4f6}@media(max-width:800px){aside{display:none}body{padding:24px}}</style>
+<!-- the sidebar and the #todo list are normal in an app; neither may be reported -->
+<aside><p>Harbour</p></aside>
+<nav><svg class="lucide" fill="none" stroke="currentColor" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5"><path d="M4 4h16v16H4z"/></svg><svg class="lucide" fill="none" stroke="currentColor" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5"><path d="M4 4h16v16H4z"/></svg></nav>
+<main id="todo"><div class="c">Revenue</div><div class="c">Users</div><div data-viz><i></i><i></i><i></i><i></i><i></i></div><div><button>Export</button></div></main>
