@@ -1,0 +1,18 @@
+{
+  "page": "stay",
+  "mode": "story",
+  "questions": [
+    { "q": "What is it?", "section": "#open", "says": "A small city you can rent" },
+    { "q": "What does it cost?", "section": "#open", "says": "from 90 a night" },
+    { "q": "What does it look like?", "section": "#walk", "says": "The river street" },
+    { "q": "Where is it?", "why": "a made-up place" }
+  ],
+  "sections": [
+    { "id": "#open", "hook": "a whole city for rent", "move": "fold" },
+    { "id": "#walk", "hook": "which street is mine", "move": "slit" },
+    { "id": "#sun", "hook": "the lights", "move": "iris" },
+    { "id": "#ground", "hook": "how close the hill is", "move": "rise" },
+    { "id": "#cloth", "hook": "pick a colour", "move": "weave" },
+    { "id": "#plain", "hook": "straight answers", "move": "none" }
+  ]
+}

@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fixture: a landing page that must fail</title>
+<!-- node tools/audit.mjs file:///…/tools/fixtures/landing-bad.html --story tools/fixtures/landing-bad.json
+     Must fail on: blurry pictures, every section sliding past, an unanswered question, one move repeated. -->
+<style>*{box-sizing:border-box;margin:0}body{font:400 18px/1.5 system-ui,sans-serif;color:#222}h1,h2{font-size:52px;line-height:1.05}section{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;padding:90px 6vw;min-height:92vh}section:nth-child(even){background:#f1ede4}section img{width:100%;height:62vh;object-fit:cover}#a{display:block;padding:0;position:relative}#a img{height:92vh}#a div{position:absolute;left:6vw;bottom:9vh;color:#fff}p{margin-top:16px;max-width:30em}@media(max-width:700px){section{grid-template-columns:1fr}}</style></head><body><main>
+<section id="a"><img data-scene="3,0,6" alt=""><div><h1>Welcome to paradise</h1><p>Where comfort meets elegance.</p></div></section>
+<section id="b"><img data-scene="5,0,6" alt=""><div><h2>Stunning rooms</h2><p>Designed for your perfect stay, with every detail considered.</p></div></section>
+<section id="c"><img data-scene="8,0,6" alt=""><div><h2>Amazing views</h2><p>Wake up to beauty every day in our curated spaces.</p></div></section>
+<section id="d"><img data-scene="11,0,6" alt=""><div><h2>Modern comfort</h2><p>Relax and unwind in total harmony with nature.</p></div></section>
+<section id="e"><img data-scene="14,0,6" alt=""><div><h2>Unforgettable moments</h2><p>Create memories that will last a lifetime with us.</p></div></section>
+<section id="f"><img data-scene="17,0,6" alt=""><div><h2>Book your escape</h2><p>Your journey begins here, whenever you are ready.</p></div></section>
+<section id="g"><img data-scene="20,0,6" alt=""><div><h2>Get in touch</h2><p>We would love to hear from you soon.</p></div></section>
+</main><script src="scene.js"></script></body></html>

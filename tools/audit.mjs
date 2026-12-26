@@ -5,15 +5,26 @@
  *
  *   node audit.mjs http://localhost:5173 --lane landing|dashboard|app
  *   node audit.mjs http://localhost:5173 --plan output/<product>/assets.plan.json
+ *   node audit.mjs http://localhost:5173 --story output/<product>/storyboard.json --sheets output/<product>/shots/walk
  *   node audit.mjs http://localhost:5173 --widths 390,768,1280,1920 --json report.json
  *
  * --lane landing (default) adds the marketing-page checks: density, length, grounds.
+ *   It also scrolls the whole page (walk.mjs): how much of it only slides past, empty screens,
+ *   soft pictures, and the storyboard's questions and moves. --sheets saves what it saw.
+ *   A landing page has a mode, from "mode" in the storyboard or --mode premium|story (premium when
+ *   neither says). Premium wants one quiet system and few moves; story wants a different move each time.
+ *   It counts the different gaps at every width, and presses each choice (never a link, a submit or a
+ *   plain button) to see whether a longer text pushes the rest of the page.
  * --lane dashboard|app adds the notes/ui-rules.md checks: gaps, icons, accent count.
  * Data graphics are exempt: svg, canvas, table, [role=img], [data-viz].
+ * A copy of the product's own window on a landing page is marked data-app-window on its outer element. What is inside
+ * keeps the product's colours, fonts, shadows and gaps, so those are not counted as the page's. Overflow, text size, tap
+ * targets and jumps still are. "unreleased": true in the storyboard drops the rule about a button that stays in reach.
  */
 import { createRequire } from 'node:module';
 import { writeFileSync, readFileSync } from 'node:fs';
 import path from 'node:path';
+import { walk, pictures, sharpness, story, premium, spacing, steady, appWindows } from './walk.mjs';
 
 // ── resolve playwright from the caller's project, not from this file ──────────
 let chromium;
@@ -46,6 +57,11 @@ const lane     = flag('lane', 'landing');
 if (!['landing', 'dashboard', 'app'].includes(lane)) { console.error('--lane must be landing, dashboard or app (got "' + lane + '")'); process.exit(2); }
 if (argv.includes('--pack')) console.error('  ! --pack was removed with the style packs; ignored. Use --lane.');
 const marketing = lane === 'landing';
+const storyPath = marketing ? flag('story', null) : null;
+let plan = null, planError = null;
+if (storyPath) try { plan = JSON.parse(readFileSync(storyPath, 'utf8')); } catch (e) { planError = e.message; }
+const mode = marketing ? plan?.mode ?? flag('mode', 'premium') : null;
+if (marketing && !['premium', 'story'].includes(mode)) { console.error(`mode must be premium or story (got "${mode}")`); process.exit(2); }
 const widths   = flag('widths', '390,768,1280,1920').split(',').map(Number);
 const primary  = Number(flag('primary', 1440));
 const jsonOut  = flag('json', null);
@@ -58,13 +74,22 @@ const T = {
   largestBlockMax     : 320,   // one paragraph past this is a wall; ~25 words is ~160
   deadViewportChars   : 60,    // below this, with no media, the viewport is dead
   deadMediaAreaPct    : 12,    // media covering ≥ this % rescues a low-text viewport
-  maxPageViewports    : 9,     // a landing page past this is asking a lot
+  maxPageViewports    : 9,     // screens that only slide past; held, moving scenes do not count
+  maxTotalViewports   : 30,
   maxDeadViewports    : 1,
+  slidWarn            : 0.70,  // share of the scroll where the page only moves up
+  slidFail            : 0.80,
+  maxHeldScreens      : 1.25,  // longer than this with nothing changing feels stuck
+  softPicture         : 0.62,  // edge score: known soft pictures 0.48-0.57, known sharp 0.72-0.88
+  softPictureWarn     : 0.68,
+  minLargePictures    : 5,
   techniqueMaxShare   : 0.75,  // if >75% of animated els use one technique it's monotone
   minFontPx           : 12,
   absoluteMinFontPx   : 9,     // below this it is not small type, it is a broken unit
   minTapPx            : 44,    // WCAG 2.5.8 target size (minimum) is 24; 44 is the usable bar
   mobileLengthMultiplierMax: 2.5,  // mobile may be longer than desktop, not 4× longer
+  premiumPageViewports: 14,    // a premium page mostly slides, on purpose, so it may slide for longer
+  premiumTotalViewports: 22,
   gutterAsymmetryPct  : 40,    // right gutter may differ from left by at most this %
   marketing,                   // lane, readable inside the page
   edgeBleedPx         : 8,     // closer than this to the viewport edge = touching it
@@ -78,6 +103,9 @@ const T = {
   gapScale            : [4, 8, 16, 24, 32, 48],
   gapGridPx           : 4,
   offGridValuesFail   : 3,     // one stray 13px is a slip; three different ones is no system
+  pageGapsWarn        : 10,    // different gaps on a landing page: tidy test pages use 3-10, untidy ones 16-32
+  pageGapsFail        : 14,
+  jumpPx              : 4,     // a choice may not push the rest of the page further than this
   accentMax           : 3,
 };
 
@@ -128,6 +156,7 @@ async function measure(page) {
         const g = abs(e);
         if (g.b > a && g.t < b) {
           const n = e.textContent.trim().length;
+          if (e.closest('[data-app-window]')) continue;    // the product's own words are looked at, not read
           chars += n;
           if (n > 60) blocks++;
           if (n > largestBlock) largestBlock = n;
@@ -171,13 +200,26 @@ async function measure(page) {
       : edges.filter(([l, n]) => l > 2 && n > 1).sort((a, b) => a[0] - b[0])[0])?.[0] ?? 0;
 
     const isFullBleed = g => g.l <= x0 + 2 && g.r >= vw - 2;
-    const bleeders = [], asym = [];
+    // On a landing page a panel may run to the edge on purpose. The mistake is words with no margin of their own, so look
+    // at the room each block of words is given, not at where a short line happens to end.
+    const wordsTouch = e => {
+      const tw = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
+      for (let n; (n = tw.nextNode());) {
+        let p = n.parentElement;
+        if (!n.textContent.trim() || !p.checkVisibility() || clipped(p)) continue;
+        while (p !== e && getComputedStyle(p).display.startsWith('inline')) p = p.parentElement;
+        const s = getComputedStyle(p), room = p.getBoundingClientRect().right - parseFloat(s.paddingRight) - parseFloat(s.borderRightWidth);
+        if (vw - room <= T.edgeBleedPx) return true;
+      }
+      return false;
+    };
+    const bleeders = [], asym = [], edgePanels = [];
     for (const e of blocks) {
       const g = abs(e);
       if (isFullBleed(g)) continue;
       const rightGutter = vw - g.r;
       if (rightGutter <= T.edgeBleedPx && g.l - x0 > T.edgeBleedPx) {
-        bleeders.push({ tag: e.tagName, cls: (e.className || '').toString().slice(0, 48), left: Math.round(g.l), rightGutter: Math.round(rightGutter) });
+        (T.marketing && !wordsTouch(e) ? edgePanels : bleeders).push({ tag: e.tagName, cls: (e.className || '').toString().slice(0, 48), left: Math.round(g.l), rightGutter: Math.round(rightGutter) });
       } else if (gutter > 8 && rightGutter < gutter * (1 - T.gutterAsymmetryPct / 100) && g.l - x0 >= gutter * 0.5) {
         asym.push({ tag: e.tagName, cls: (e.className || '').toString().slice(0, 48), left: Math.round(g.l), rightGutter: Math.round(rightGutter) });
       }
@@ -189,8 +231,10 @@ async function measure(page) {
       .map(e => ({ tag: e.tagName, cls: (e.className || '').toString().slice(0, 48), right: Math.round(abs(e).r) }));
 
     // ---- type & targets -------------------------------------------------------
-    const tiny = leaves.filter(e => parseFloat(getComputedStyle(e).fontSize) < T.minFontPx)
-      .slice(0, 8).map(e => ({ px: parseFloat(getComputedStyle(e).fontSize), text: e.textContent.trim().slice(0, 32) }));
+    // text inside an svg is set in the drawing's own units, so scale it to what is on screen
+    const fontPx = e => { const p = parseFloat(getComputedStyle(e).fontSize), c = e.namespaceURI?.endsWith('svg') && e.getScreenCTM?.(); return c ? +(p * Math.hypot(c.a, c.b)).toFixed(1) : p; };
+    const tiny = leaves.filter(e => fontPx(e) < T.minFontPx)
+      .slice(0, 8).map(e => ({ px: fontPx(e), text: e.textContent.trim().slice(0, 32) }));
     const targets = [...document.querySelectorAll('a,button,[role="button"],input,select')].filter(visible)
       .map(e => { const g = abs(e); return { tag: e.tagName, w: Math.round(g.w), h: Math.round(g.h), text: (e.textContent || '').trim().slice(0, 24) }; })
       .filter(t => t.h < T.minTapPx || t.w < T.minTapPx);
@@ -221,7 +265,7 @@ async function measure(page) {
     // says "a new section starts here". Measured 0 on a page that read as formless,
     // 1-10 across every professional site sampled.
     const groundSet = new Set();
-    for (const e of all) {
+    for (const e of document.querySelectorAll('body *')) {   // a held section is hidden until its turn; its ground still counts
       const g = abs(e);
       if (g.w < vw * 0.9 || g.h < 200) continue;
       const bg = getComputedStyle(e).backgroundColor;
@@ -430,7 +474,7 @@ async function measure(page) {
 
     return {
       vw, vh, H, viewports: +(H / vh).toFixed(1),
-      slices, gutter, bleeders, asym,
+      slices, gutter, bleeders, asym, edgePanels,
       overflowX, overflowers, tiny, targets: targets.slice(0, 10), targetCount: targets.length,
       timelines: tl, animationKinds: kinds, animationTotal: anims.length, sticky, pinned, grounds,
       ui, heroChars, h1Words: h1 ? h1.textContent.trim().split(/\s+/).length : null,
@@ -450,9 +494,10 @@ async function measure(page) {
 
 // ── run ──────────────────────────────────────────────────────────────────────
 const browser = await chromium.launch();
-const report = { url, lane, generatedAt: new Date().toISOString(), widths: {}, findings: [] };
+const report = { url, lane, mode, generatedAt: new Date().toISOString(), widths: {}, findings: [] };
 const add = (level, area, msg, data) => report.findings.push({ level, area, msg, ...(data ? { data } : {}) });
 
+let shown = null;                                          // large pictures at the widest size tested
 for (const w of widths) {
   const ctx = await browser.newContext({ viewport: { width: w, height: viewportHeight(w) } });
   const page = await ctx.newPage();
@@ -465,11 +510,24 @@ for (const w of widths) {
   const at = `@${w}px`;
   if (m.overflowX > 1) add('FAIL', 'responsive', `horizontal overflow of ${m.overflowX}px ${at}`, m.overflowers);
   if (m.bleeders.length) add('FAIL', 'gutter', `${m.bleeders.length} element(s) flush to the viewport edge while the page gutter is ${m.gutter}px ${at}`, m.bleeders.slice(0, 5));
+  if (m.edgePanels.length) add('INFO', 'gutter', `${m.edgePanels.length} panel(s) run to the screen edge ${at}; the words in them keep a margin`, m.edgePanels.slice(0, 5));
   if (m.asym.length) add('WARN', 'gutter', `${m.asym.length} element(s) with right gutter far below the ${m.gutter}px left gutter ${at}`, m.asym.slice(0, 5));
   const smallest = Math.min(...m.tiny.map(t => t.px), Infinity);
   if (smallest < T.absoluteMinFontPx) add('FAIL', 'type', `text rendering at ${smallest.toFixed(1)}px ${at} — unreadable, almost always a vw/cqw unit with no floor`, m.tiny);
   else if (m.tiny.length) add('WARN', 'type', `${m.tiny.length} text node(s) under ${T.minFontPx}px ${at}`, m.tiny);
   if (w <= 768 && m.targetCount) add('WARN', 'targets', `${m.targetCount} tap target(s) under ${T.minTapPx}px ${at}`, m.targets);
+  if (marketing) {
+    const g = m.gaps = await spacing(page);
+    if (g.length > T.pageGapsWarn) add(g.length > T.pageGapsFail ? 'FAIL' : 'WARN', 'spacing', `${g.length} different gaps ${at}; one set per level (notes/ui-rules.md, Spacing)`, g.map(x => `${x.px}px ×${x.n}, first at ${x.at}`));
+    else add('INFO', 'spacing', `${g.length} different gaps ${at}: ${g.map(x => x.px).join(', ')}`);
+  }
+  if (marketing && w === Math.max(...widths)) shown = await sharpness(page, browser, await pictures(page));
+
+  if (marketing) {
+    const s = m.steady = await steady(page), jumps = s.filter(x => x.most > T.jumpPx || x.page > T.jumpPx);
+    if (jumps.length) add('FAIL', 'steady', `${jumps.length} choice(s) push the page ${at}; keep room for the longest text`, jumps.map(x => `${x.group}: ${x.what || 'page'} moves ${x.most}px, page height changes ${x.page}px`));
+    else if (s.length) add('INFO', 'steady', `${s.length} group(s) of choices pressed ${at}, nothing else moved`);
+  }
 
   await ctx.close();
 }
@@ -498,13 +556,39 @@ if (report.strippedNodes)
 const m = await measure(page);
 report.primary = m;
 
-const dead = m.slices.filter(s => s.chars < T.deadViewportChars && s.mediaPct < T.deadMediaAreaPct);
 const heavy = m.slices.filter(s => s.chars > T.charsPerViewportMax);
 const charsSorted = m.slices.map(s => s.chars).sort((a, b) => a - b);
 const median = charsSorted[Math.floor(charsSorted.length / 2)] ?? 0;
 
-if (marketing && m.viewports > T.maxPageViewports) add('WARN', 'length', `page is ${m.viewports} viewports tall (soft ceiling ${T.maxPageViewports})`);
-if (marketing && dead.length > T.maxDeadViewports) add('FAIL', 'density', `${dead.length} dead viewport(s) — under ${T.deadViewportChars} chars and under ${T.deadMediaAreaPct}% media`, dead.map(d => `vp ${d.i}: ${d.chars} chars, ${d.mediaPct}% media`));
+if (marketing) {
+  const wk = report.walk = await walk(page, browser, flag('sheets', null));
+  const pc = v => Math.round(v * 100) + '%';
+  add('INFO', 'walk', `${wk.screens} screens: ${pc(wk.slid)} only slides past, ${pc(wk.staged)} something changes in place, ${pc(wk.held)} rests`);
+  const isPremium = mode === 'premium', maxSlid = isPremium ? T.premiumPageViewports : T.maxPageViewports, maxAll = isPremium ? T.premiumTotalViewports : T.maxTotalViewports;
+  if (wk.slidScreens > maxSlid) add('WARN', 'length', `${wk.slidScreens} screens only slide past (soft ceiling ${maxSlid})`);
+  if (wk.screens > maxAll) add('WARN', 'length', `page is ${wk.screens} screens in all (soft ceiling ${maxAll}, held scenes included)`);
+  if (!isPremium && wk.screens > 6 && wk.slid > T.slidWarn) add(wk.slid > T.slidFail ? 'FAIL' : 'WARN', 'walk',
+    `${pc(wk.slid)} of the scroll only moves the page up, so every section arrives the same way. See research/transitions/README.md`);
+  if (wk.longestHeld > T.maxHeldScreens) add('WARN', 'walk', `nothing changes for ${wk.longestHeld} screens, ending at ${wk.longestHeldAt} — feels stuck`);
+  if (wk.empty.length * 0.25 > T.maxDeadViewports) add('FAIL', 'density', `${wk.empty.length * 0.25} screens of scroll show almost nothing`, [`at ${wk.empty.join(', ')}`]);
+  if (wk.sheets.length) add('INFO', 'walk', `open and look at: ${wk.sheets.join('  ')}`);
+
+  const pics = report.pictures = shown ?? [], line = p => `${p.name}: ${p.score} (file ${p.file}px, shown ${p.painted}px)`;
+  const soft = pics.filter(p => p.score !== null && p.score < T.softPicture), near = pics.filter(p => p.score >= T.softPicture && p.score < T.softPictureWarn);
+  if (soft.length) add('FAIL', 'pictures', `${soft.length} blurry picture(s) at the size shown. A bigger export of the same file does not help; replace it or show it smaller`, soft.map(line));
+  if (near.length) add('WARN', 'pictures', `${near.length} picture(s) close to soft: open them full size and judge`, near.map(line));
+  const unread = pics.filter(p => p.score === null);
+  if (unread.length) add('WARN', 'pictures', `${unread.length} picture(s) without one hard edge: either very blurry, or mist and plain colour. Open them full size and judge`, unread.map(p => p.name));
+  add('INFO', 'pictures', `${pics.length} large picture(s)${pics.length ? ', lowest score ' + Math.min(...pics.map(p => p.score ?? 9)) : ''}`);
+  if (m.viewports > 6 && pics.length < T.minLargePictures) add('WARN', 'pictures', `only ${pics.length} large picture(s) on ${m.viewports} screens. A place, a product or a person wants more; pages that sell one well use 11 and up`);
+
+  for (const [l, msg, d] of await appWindows(page)) add(l, 'app window', msg, d);
+  if (isPremium) for (const [l, msg, d] of await premium(page, plan?.unreleased === true)) add(l, 'premium', msg, d);
+  if (planError) add('FAIL', 'story', `could not read ${storyPath}: ${planError}`);
+  else if (plan) for (const [l, msg, d] of await story(page, plan, mode)) add(l, 'story', msg, d);
+  else if (m.viewports > 4) add('WARN', 'story', 'no --story given: nobody has checked what a visitor still has to ask');
+  await page.evaluate(() => { window.lenis?.scrollTo ? window.lenis.scrollTo(0, { immediate: true, force: true }) : scrollTo(0, 0); });
+}
 // A wall of text and a dense list are different problems. One 500-char paragraph
 // is unreadable; eight 80-char spec items in the same viewport are scannable and
 // fine. FAIL on an oversized single block; only WARN on a high viewport total.
@@ -534,13 +618,9 @@ if (marketing && m.viewports > 4 && m.grounds === 0)
   add('FAIL', 'composition',
     `0 full-width ground changes across ${m.viewports} viewports — nothing reads as a section, ` +
     `so spacing reads as emptiness. Professional range is 1-10; see research/composition/grounds-and-rhythm.md`);
-else if (marketing && m.viewports > 8 && m.grounds === 1)
+else if (marketing && mode !== 'premium' && m.viewports > 8 && m.grounds === 1)
   add('WARN', 'composition',
     `only 1 ground across ${m.viewports} viewports — the page has no punctuation`);
-if (marketing && m.viewports > 10 && m.pinned < 6)
-  add('WARN', 'composition',
-    `${m.pinned} pinned element(s) on a ${m.viewports}-viewport page — content scrolls past ` +
-    `rather than being staged. The experience genre runs 16-32; see pinning-and-staging.md`);
 if (m.h1Words && m.h1Words > T.headlineMaxWords)
   add('WARN', 'copy', `h1 is ${m.h1Words} words (wants ≤${T.headlineMaxWords})`);
 if (marketing && m.longHeadCount)
@@ -655,9 +735,10 @@ await ctx.close();
 await browser.close();
 
 // ── output ───────────────────────────────────────────────────────────────────
-const C = { FAIL: '\x1b[31m', WARN: '\x1b[33m', INFO: '\x1b[36m', off: '\x1b[0m', dim: '\x1b[2m' };
+// colour only on a real screen: saved to a file, the codes print as rubbish
+const C = process.stdout.isTTY && !process.env.NO_COLOR ? { FAIL: '\x1b[31m', WARN: '\x1b[33m', INFO: '\x1b[36m', off: '\x1b[0m', dim: '\x1b[2m' } : { FAIL: '', WARN: '', INFO: '', off: '', dim: '' };
 const counts = { FAIL: 0, WARN: 0, INFO: 0 };
-console.log(`\n  audit  ${url}  ·  lane: ${lane}`);
+console.log(`\n  audit  ${url}  ·  lane: ${lane}${mode ? ` (${mode})` : ''}`);
 console.log(`  ${m.viewports} viewports · ${m.vw}×${m.vh} · gutter ${m.gutter}px\n`);
 for (const f of report.findings) {
   counts[f.level]++;

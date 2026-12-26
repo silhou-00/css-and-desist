@@ -13,11 +13,15 @@ sources.json     every third-party skill: repo, pinned commit, licence, lane
 sync.mjs         fetches the pins into vendor/; --list, --outdated, --install <lane> <repo>
 vendor/          fetched skills. Gitignored, never edited
 notes/           short rules and references that no skill covers
-tools/           audit.mjs (measures a page) · look.mjs (screenshots it) · fixtures/
+tools/           audit.mjs (measures a page) · walk.mjs (its scrolling half) · look.mjs (screenshots it)
+                 parts.mjs (looks up free components) · steady.js (room for text that changes)
+                 snap.js (one scroll plays a whole move and stops) · fixtures/
 briefs/          one per product. Gitignored
 output/          extracted taste, screenshots, check results. Gitignored
 research/components/   19 replicated components and where they came from
 research/composition/  why generated pages read as forced, measured on 13 sites
+research/pages/        what a visitor needs answered, by kind of page · premium.md, the default landing mode
+research/transitions/  ten working ways for one section to become the next, with code
 ```
 
 ## Rules
@@ -44,4 +48,8 @@ backup in git.
 **Structure belongs to the product repo.** Component hierarchy, routing and state come from there.
 
 **A changed check needs both fixtures.** After editing `tools/audit.mjs`, run it with `--lane dashboard`:
-`tools/fixtures/ui-bad.html` must fail, and `ui-good.html` must report 0 fail and 0 warn.
+`tools/fixtures/ui-bad.html` must fail, and `ui-good.html` must report 0 fail and 0 warn. Then the same for
+`landing-bad.html` and `landing-good.html` (story mode), and `premium-bad.html` and `premium-good.html`, with
+`--lane landing --story` and the `.json` beside each. Both premium pages hold a `data-app-window`: used properly in one, on a
+section in the other.
+After editing `research/transitions/moves.js`, run `landing-good.html` with `--sheets` and look at it.

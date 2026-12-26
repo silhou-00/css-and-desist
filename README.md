@@ -29,7 +29,16 @@ Around those: [extract-taste](https://github.com/ibelick/skills) for a direction
 
 ```
 node tools/audit.mjs http://localhost:5173 --lane dashboard
+node tools/audit.mjs http://localhost:5173 --story storyboard.json --sheets shots/walk   # landing page
 node tools/look.mjs http://localhost:5173 --mobile --blur
 ```
+
+For a landing page the audit scrolls the whole page: how much of it only slides past, whether each picture is
+sharp at the size shown, and whether the page answers what a visitor asks. `research/transitions/` holds ten
+working section changes with their code.
+
+A landing page is built in one of two modes. **Premium**, the default, is one quiet system with large pictures and few
+moves ([rules](research/pages/premium.md)). **Story** gives every section its own way in, for personal, game, event and
+campaign pages. The storyboard names the mode, and the audit judges by it.
 
 The earlier version, with 12 style packs, is at the tag `v1-presets`.

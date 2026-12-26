@@ -1,0 +1,6 @@
+{
+  "page": "stay",
+  "mode": "story",
+  "questions": [{ "q": "What does it look like?", "says": "Stunning rooms" }, { "q": "What does it cost?", "says": "a night" }],
+  "sections": [{ "id": "#a", "hook": "welcome", "move": "fade" }, { "id": "#b", "hook": "", "move": "fade" }, { "id": "#c", "move": "fade" }, { "id": "#d", "move": "fade" }, { "id": "#e", "move": "none" }, { "id": "#f", "move": "none" }]
+}

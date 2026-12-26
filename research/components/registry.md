@@ -88,10 +88,17 @@ header rather than splitting the difference — `plate-stack.tsx` is the worked 
 
 ## The cap
 
-**Consult `README.md` only. Never fetch a library index mid-build.** If the archetype is not
-catalogued, build it and let it earn an entry afterwards. Browsing five libraries per section is how
-a design job turns into a shopping trip, and the result is a page assembled from other people's
-decisions.
+**Three library components a page, chosen before the build.** Start with `README.md`. If nothing there
+fits, look one up by name:
+
+```
+node D:/GithubRepo/design-maxxing/tools/parts.mjs list bklit gauge
+node D:/GithubRepo/design-maxxing/tools/parts.mjs show bklit gauge-chart
+```
+
+It covers bklit, obsidian and watermelon, prints the source, and installs nothing. Do not go back for
+more once the build has started: browsing five libraries per section turns a design job into a shopping
+trip, and the result is a page assembled from other people's decisions.
 
 Decline the install lane for anything trivial. A component that is four lines of `useTransform` does
 not justify a dependency — see `staff-section.tsx`, which declines an install it was entitled to make.

@@ -1,0 +1,19 @@
+{
+  "page": "stay",
+  "mode": "premium",
+  "questions": [
+    { "q": "What is it?", "section": "#open", "says": "A small city to rent" },
+    { "q": "What does it cost?", "section": "#open", "says": "from 90 a night" },
+    { "q": "When can we arrive?", "section": "#details", "says": "From three in the afternoon" },
+    { "q": "Where is it?", "why": "a made-up place" }
+  ],
+  "sections": [
+    { "id": "#open", "hook": "a whole city", "picture": "scene 3", "move": "none" },
+    { "id": "#what", "hook": "all of it", "picture": null, "move": "none" },
+    { "id": "#market", "hook": "bread at seven", "picture": "scene 5", "move": "none" },
+    { "id": "#river", "hook": "steps to the water", "picture": "scene 8", "move": "none" },
+    { "id": "#dusk", "hook": "the lights", "picture": "scene 14", "move": "none", "inside": "lightsOn", "showpiece": true },
+    { "id": "#quiet", "hook": "no cars", "picture": "scene 11", "move": "none" },
+    { "id": "#details", "hook": "straight answers", "picture": null, "move": "none" }
+  ]
+}

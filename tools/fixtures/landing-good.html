@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fixture: a landing page that must pass</title>
+<!-- node tools/audit.mjs file:///…/tools/fixtures/landing-good.html --story tools/fixtures/landing-good.json  → 0 fail, 0 warn
+     It also runs every move in research/transitions/moves.js. The pictures are drawn, not photographs. -->
+<style>
+*{box-sizing:border-box;margin:0}body{font:400 19px/1.45 system-ui,sans-serif;background:#10162c;color:#fff;overflow-x:clip}
+h1,h2{font-weight:600;line-height:1;letter-spacing:-.02em;font-size:clamp(40px,5.4vw,96px);text-wrap:balance}p{max-width:32em;margin-top:18px}
+.mv{position:relative}.mv-stage{position:sticky;top:0;height:100vh;overflow:hidden}
+.full{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.words{position:absolute;left:5vw;bottom:8vh;max-width:min(90vw,820px);padding:22px 26px;background:#10162ce0}
+a.go{display:inline-block;margin-top:22px;padding:14px 22px;background:#ffd27a;color:#1a1200;font-weight:600;text-decoration:none}
+#lines{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#fff;stroke-width:2}.note{position:absolute;width:230px;background:#10162ce0;padding:10px 12px;font-size:18px;line-height:1.3}
+#row{display:flex;height:100%;width:max-content}#row figure{position:relative;width:78vw;height:100vh;border-left:12px solid #10162c}#row figcaption{position:absolute;left:0;bottom:0;padding:18px 24px;background:#10162c;font-size:24px}
+#map{position:absolute;left:0;bottom:0;height:8px;width:100%;background:#ffd27a;transform-origin:0 50%}
+#plain{position:relative;z-index:9;background:#eef0f4;color:#14182a;padding:14vh 5vw}#plain dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:32px;margin-top:40px}dt{font-weight:700;margin-bottom:6px}
+.mv-still .mv-stage{position:relative;height:auto;min-height:100vh}.mv-still #doors,.mv-still #top{display:none}.mv-still #sheet{overflow-x:auto}
+@media(max-width:700px){.note{left:20px!important;width:200px}}
+</style></head><body><main>
+<section class="mv" id="open"><div class="mv-stage"><img class="full" id="pic" data-scene="3" alt="A drawn city by day"><svg id="lines" aria-hidden="true"></svg>
+ <div class="note" style="left:6vw;top:16vh">Forty floors, one lift each.</div><div class="note" style="left:62vw;top:12vh">The sun sets on this side.</div>
+ <div class="words" id="hello"><h1>A small city you can rent.</h1><p>Forty rooms from 90 a night.</p><a class="go" href="#plain">See prices</a></div><div class="full" id="doors"></div></div></section>
+<section class="mv" id="walk"><div class="mv-stage" id="sheet"><div id="row"><figure><img class="full" data-scene="5" alt="Street one"><figcaption>The market street</figcaption></figure><figure><img class="full" data-scene="8" alt="Street two"><figcaption>The river street</figcaption></figure><figure><img class="full" data-scene="11" alt="Street three"><figcaption>The quiet street</figcaption></figure></div><i id="map"></i></div></section>
+<section class="mv" id="sun"><div class="mv-stage" style="background:#f4b52c"><img class="full" id="day" data-scene="14" alt="The city by day"><img class="full" id="night" data-scene="14,1" alt="The same city at night" style="opacity:0"><canvas class="full"></canvas><div class="words"><h2>Stay until the lights come on.</h2></div><div class="full" id="top" style="background:#f4b52c"></div></div></section>
+<section class="mv" id="ground"><div class="mv-stage" style="background:#17352c"><div class="words" style="top:42vh;bottom:auto;background:none"><h2>Ten minutes to the hill.</h2><p>Walk north from any door. The path is flat until the last street.</p></div></div></section>
+<section class="mv" id="cloth"><div class="mv-stage"><div class="words" style="background:none"><h2>Every room has its own colour.</h2></div></div></section>
+<section id="plain"><h2>What people ask</h2><dl><div><dt>What does it cost?</dt><dd>90 a night, breakfast included.</dd></div><div><dt>When can we arrive?</dt><dd>From three in the afternoon.</dd></div><div><dt>Can the dog come?</dt><dd>Yes, on every floor but the top one.</dd></div></dl></section>
+</main><script src="scene.js"></script><script src="../../research/transitions/moves.js"></script><script>
+const $=q=>document.querySelector(q),M=Moves,shape=Array.from({length:90},(_,i)=>.35+.3*Math.sin(i/9)+.12*Math.sin(i/2.3)+.1*Math.sin(i*1.7));
+$('#pic').decode().then(()=>{
+ const doors=M.fold($('#doors')),notes=[...document.querySelectorAll('.note')],facts=M.callouts($('#lines'),[{el:notes[0],x:.3,y:.62},{el:notes[1],x:.31,y:.3}],{image:$('#pic')});
+ if(!M.still){doors(0);const t0=performance.now();(function f(n){const p=M.cl((n-t0-300)/1400);doors(M.inOut(p));p<1?requestAnimationFrame(f):$('#doors').remove()})(t0)}
+ M.stage($('#open'),{hold:1.3,during:p=>{$('#hello').style.opacity=M.still?1:1-M.smooth(.1,.3,p);facts(M.still?1:M.cl((p-.3)/.7))}});
+ M.stage($('#walk'),{hold:2.2,over:.85,enter:M.slit($('#sheet')),during:M.track($('#row'),{onMove:p=>$('#map').style.transform=`scaleX(${p})`})});
+ const st=$('#sun').firstElementChild,lights=M.lightsOn(st.querySelector('canvas'),$('#day'),$('#night')),W=()=>innerWidth,H=()=>st.clientHeight;
+ const top=M.becomes($('#top'),{from:()=>({x:W()/2,y:H()/2,r:Math.hypot(W(),H())/2}),to:()=>{const s=Math.max(W()/2400,H()/1350);return{x:(W()-2400*s)/2+.31*2400*s,y:(H()-1350*s)/2+.3*1350*s,r:70*s}}});
+ M.stage($('#sun'),{hold:2.4,over:.6,enter:M.iris(st),during:p=>{top(M.cl(p/.4));lights(M.cl((p-.5)/.45))}});
+ M.stage($('#ground'),{hold:.4,over:.8,enter:M.rise($('#ground').firstElementChild,{shape})});
+ M.stage($('#cloth'),{hold:.4,over:1,enter:M.weave($('#cloth').firstElementChild,{bands:[[2,'#8c1c2b'],[.4,'#efe2cd'],[1,'#1d2b52'],[.4,'#efe2cd'],[2,'#861a28'],[.6,'#d09a22'],[2,'#8c1c2b']]})});
+ M.start();
+});</script></body></html>

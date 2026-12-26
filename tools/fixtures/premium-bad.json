@@ -1,0 +1,6 @@
+{
+  "page": "stay",
+  "mode": "premium",
+  "questions": [{ "q": "What does it look like?", "says": "Stunning spaces" }, { "q": "What does it cost?", "says": "a night" }],
+  "sections": [{ "id": "#a", "hook": "welcome", "picture": "scene 3", "move": "fold" }, { "id": "#b", "hook": "rooms", "move": "slit" }, { "id": "#c", "hook": "views", "move": "iris" }, { "id": "#d", "hook": "rest", "move": "rise" }, { "id": "#e", "hook": "write", "move": "none" }]
+}

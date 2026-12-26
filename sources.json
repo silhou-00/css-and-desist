@@ -46,6 +46,10 @@
   },
   "parts": {
     "img-auto-parallax": { "repo": "https://github.com/made-in-common/img-auto-parallax", "license": "MIT", "install": "npm i img-auto-parallax", "use": "depth parallax on a photo; ship a precompiled depth map (src-depth) so no model downloads in the visitor's browser" },
+    "mengto-skills": {
+      "repo": "https://github.com/MengTo/Skills", "commit": "e822e1e038c94172ed35ecf986c81249795bb7a8", "license": "MIT",
+      "use": "3D scenes, maps of real land, ink and glass effects. One effect a page: open that one SKILL.md under agent-skills/3d or agent-skills/web-design at this commit, read it as reference, run none of its scripts, install nothing"
+    },
     "affectui": { "repo": "https://github.com/flohoeller/affectui", "license": "MIT (free items only)", "use": "UI for AI-agent products. Only the items in the public repo are free; the Pro items are paid, do not use them" }
   }
 }
